@@ -35,6 +35,11 @@ const qa=$('#qa');if(qa){const n=+qa.dataset.n||FAQ.length;qa.innerHTML=FAQ.slic
 // fit hero + strip in first screen
 const tbar=$('.topbar');const setTb=()=>{if(tbar)document.documentElement.style.setProperty('--tb',tbar.offsetHeight+'px')};setTb();addEventListener('resize',setTb);
 
+// WhatsApp prompt
+const wt=$('#watip');if(wt){let shut=false;try{shut=sessionStorage.getItem('watip')==='x'}catch(e){}
+ if(!shut)setTimeout(()=>{wt.hidden=false;requestAnimationFrame(()=>wt.classList.add('show'))},2500);
+ wt.querySelector('button').onclick=()=>{wt.classList.remove('show');setTimeout(()=>wt.hidden=true,300);try{sessionStorage.setItem('watip','x')}catch(e){}}}
+
 // hero slideshow
 const figs=$$('#slides figure'),dots=$('#dots'),cap=$('#cap');const ht=$('#hc-t');if(ht)ht.textContent=figs.length;
 if(figs.length&&dots){let cur=0,tm2=null;

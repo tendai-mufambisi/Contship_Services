@@ -330,3 +330,14 @@ footer p{margin-top:14px;max-width:320px}
 .rot{height:1.4em;line-height:1.4em}.rot i{line-height:1.4em;border-bottom:0;background:linear-gradient(var(--aqua),var(--aqua)) 0 100%/100% 2px no-repeat;background-color:transparent;padding-bottom:0}
 @media(max-height:760px) and (min-width:761px){.hero{padding:112px 0 96px}.hero-pts{display:none}.hero p{font-size:.95rem}.hero h1.hh{margin-bottom:12px}.hcard{padding:14px 18px}}
 .hcard{margin-left:auto}
+.fab{background:#25d366;box-shadow:0 14px 30px -10px rgba(37,211,102,.6)}
+.fab svg{width:32px;height:32px;fill:#fff}
+.fab::before{border-color:#25d366}
+.wa-tip{position:fixed;right:max(90px,calc(env(safe-area-inset-right) + 90px));bottom:max(26px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:4px;background:#fff;color:var(--navy);border-radius:14px;padding:10px 8px 10px 14px;box-shadow:0 16px 36px -12px rgba(11,37,69,.45);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .35s;max-width:calc(100vw - 120px)}
+.wa-tip.show{opacity:1;transform:none}
+.wa-tip::after{content:"";position:absolute;right:-6px;bottom:16px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+.wa-tip a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:.85rem;line-height:1.25}
+.wa-tip b{display:block;font:700 .9rem Montserrat;color:#128c4a}
+.wa-tip .on{width:10px;height:10px;border-radius:50%;background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.2);flex:none}
+.wa-tip button{border:0;background:none;font-size:1.2rem;line-height:1;color:#8796a8;cursor:pointer;padding:4px 6px;position:relative;z-index:1}
+.totop{bottom:96px}
