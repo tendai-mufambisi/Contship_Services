@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /blog-template
+Disallow: /api/
 
-Sitemap: https://contshipservicespl.co.zw/sitemap.xml
+Sitemap: https://contship.digitsdigital.co.zw/sitemap.xml

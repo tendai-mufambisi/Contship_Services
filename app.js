@@ -1,6 +1,18 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// live content from the admin dashboard (photos, FAQs, latest articles)
+const contentP=fetch('/api/content').then(r=>r.ok?r.json():null).catch(()=>null);
+window.__mediaReady=Promise.race([contentP,new Promise(r=>setTimeout(r,1500))]);
+const fmtD=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+contentP.then(c=>{if(!c)return;
+ if(c.media)document.querySelectorAll('[data-slot]').forEach(el=>{const u=c.media[el.dataset.slot];if(u)el.src=u});
+ if(Array.isArray(c.faq)&&c.faq.length)renderFAQ(c.faq,true);
+ const bl=document.getElementById('blog-latest');
+ if(bl&&Array.isArray(c.posts)&&c.posts.length){const e=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+  bl.innerHTML=c.posts.map(p=>`<article class="bcard in rv up"><a href="/blog/${p.slug}" class="bc-img"><img src="${e(p.cover||'/img/office.jpg')}" alt="${e(p.title)}" loading="lazy"></a><div class="bc-bd"><span class="bc-meta">${fmtD(p.date)} · ${p.mins} min read</span><h3><a href="/blog/${p.slug}">${e(p.title)}</a></h3><p>${e(p.excerpt)}</p><a class="bc-more" href="/blog/${p.slug}">Read article <span aria-hidden="true">→</span></a></div></article>`).join('')}
+});
+
 const IC={home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
 work:'<svg viewBox="0 0 24 24"><path d="M3 21V9l5 3V9l5 3V9l5 3v9z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>',
 wash:'<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
@@ -25,12 +37,20 @@ const FAQ=[["Can you clean high-security premises?","Yes. We are trusted to clea
  ["Can you do a once-off clean?","Yes. We do one-time cleans for moves, events, renovations or a fresh start, with no contract needed."],
  ["Do you bring your own cleaning supplies?","We agree this in your quote. We can supply products and equipment, or work with what you already have."],
  ["What areas do you cover?","We're based on Selous Avenue in Harare and take on work across Harare. Call us to check your location."],
+ ["Are your cleaners vetted and supervised?","Yes. Our teams are trained and uniformed, and site supervisors check each clean against the checklist agreed with you."],
+ ["Can you clean outside business hours?","Yes. We can clean early in the morning, in the evening, at night or on weekends so we don't disturb your staff or customers."],
+ ["Do I have to sign a long contract?","No. We offer regular contract cleaning for ongoing work, and once-off cleans with no contract at all. Contract terms are agreed with you after the site visit."],
+ ["What happens if I'm not happy with a clean?","Tell us. We'll come back and put it right, and your supervisor will adjust the checklist so it doesn't happen again."],
+ ["Do you clean windows and glass?","Yes. We clean interior glass, glass doors, partitions and windows that can be reached safely, as part of a regular plan or a deep clean."],
+ ["Can you clean after renovations or before moving in?","Yes. Post-renovation and move-in or move-out cleans are booked as once-off deep cleans."],
  ["How do I get started?","Call 0771 441 590 or 0772 802 141, or use the site visit form on our Contact page."]];
 const svc=$('#svc');
-if(svc)svc.innerHTML=SERVICES.map(([t,img,d,l,ic],i)=>`<article class="scard rv up"><div class="ph">${img?`<img src="/img/${img}.jpg" alt="${t.replace(/&amp;/g,'and')}" loading="lazy">`:`<div class="ic">${IC[ic]}</div>`}<span class="num">0${i+1}</span></div><div class="bd"><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
-const gal=$('#gal');if(gal)gal.innerHTML=GALLERY.map(([f,c])=>`<figure class="rv zoom"><img src="/img/${f}.jpg" alt="${c.replace(/&amp;/g,'and')}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+if(svc)svc.innerHTML=SERVICES.map(([t,img,d,l,ic],i)=>`<article class="scard rv up"><div class="ph">${img?`<img data-slot="svc${i+1}" src="/img/${img}.jpg" alt="${t.replace(/&amp;/g,'and')}" loading="lazy">`:`<div class="ic">${IC[ic]}</div>`}<span class="num">0${i+1}</span></div><div class="bd"><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+const gal=$('#gal');if(gal)gal.innerHTML=GALLERY.map(([f,c],i)=>`<figure class="rv zoom"><img data-slot="gal${i+1}" src="/img/${f}.jpg" alt="${c.replace(/&amp;/g,'and')}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 const tm=$('#team');if(tm)tm.innerHTML=TEAM.map(([ic,n,r,d])=>`<article class="tm rv up"><div class="av">${IC[ic]}</div><div class="bd"><span>${r}</span><b>${n}</b><p>${d}</p></div></article>`).join('');
-const qa=$('#qa');if(qa){const n=+qa.dataset.n||FAQ.length;qa.innerHTML=FAQ.slice(0,n).map(([q,a],i)=>`<details class="rv up"${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
+const qa=$('#qa');const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const renderFAQ=(list,live)=>{if(!qa)return;const n=+qa.dataset.n||list.length;qa.innerHTML=list.slice(0,n).map(([q,a],i)=>`<details class="rv up${live?' in':''}"${i?'':' open'}><summary>${live?escH(q):q}</summary><p>${live?escH(a):a}</p></details>`).join('')};
+renderFAQ(FAQ);
 
 // loader
 const LD=$('#ld');let ldStart=performance.now();
