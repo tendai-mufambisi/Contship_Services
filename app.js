@@ -57,10 +57,11 @@ if(figs.length&&dots){let cur=0,tm2=null;
  go(0);start();}
 
 // header behaviour
-const top=$('#top'),bar=$('#progress'),tt=$('#totop');
+const top=$('#top'),bar=$('#progress'),tt=$('#totop'),hs=$('#slides'),hc=$('.hero > .wrap');
 const onScroll=()=>{const y=scrollY;if(top&&top.classList.contains('over'))top.classList.toggle('solid',y>120);
  const h=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.width=(h>0?y/h*100:0)+'%';if(tt)tt.classList.toggle('show',y>700);
- if(!still)$$('[data-par]').forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-0.12}px)`}})};
+ if(!still){$$('[data-par]').forEach(el=>{const k=parseFloat(el.dataset.par)||.12;const r=el.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-k}px)`}});
+  if(hs&&y<innerHeight*1.2){hs.style.transform=`translateY(${y*.4}px)`;if(hc){hc.style.transform=`translateY(${y*.18}px)`;hc.style.opacity=Math.max(0,1-y/(innerHeight*.75))}}}};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(tt)tt.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 
