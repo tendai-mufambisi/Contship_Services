@@ -341,3 +341,4 @@ footer p{margin-top:14px;max-width:320px}
 .wa-tip .on{width:10px;height:10px;border-radius:50%;background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.2);flex:none}
 .wa-tip button{border:0;background:none;font-size:1.2rem;line-height:1;color:#8796a8;cursor:pointer;padding:4px 6px;position:relative;z-index:1}
 .totop{bottom:96px}
+.btn.nav-wa{color:#fff;box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}.btn.nav-wa svg{fill:#fff;width:18px;height:18px}.btn.nav-wa:hover{background:#1ebe5b}
