@@ -32,12 +32,22 @@ const gal=$('#gal');if(gal)gal.innerHTML=GALLERY.map(([f,c])=>`<figure class="rv
 const tm=$('#team');if(tm)tm.innerHTML=TEAM.map(([ic,n,r,d])=>`<article class="tm rv up"><div class="av">${IC[ic]}</div><div class="bd"><span>${r}</span><b>${n}</b><p>${d}</p></div></article>`).join('');
 const qa=$('#qa');if(qa){const n=+qa.dataset.n||FAQ.length;qa.innerHTML=FAQ.slice(0,n).map(([q,a],i)=>`<details class="rv up"${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
 
+// fit hero + strip in first screen
+const tbar=$('.topbar');const setTb=()=>{if(tbar)document.documentElement.style.setProperty('--tb',tbar.offsetHeight+'px')};setTb();addEventListener('resize',setTb);
+
 // hero slideshow
-const figs=$$('#slides figure'),dots=$('#dots'),cap=$('#cap');
+const figs=$$('#slides figure'),dots=$('#dots'),cap=$('#cap');const ht=$('#hc-t');if(ht)ht.textContent=figs.length;
 if(figs.length&&dots){let cur=0,tm2=null;
  figs.forEach((f,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Show photo '+(i+1));b.onclick=()=>{go(i);start()};dots.appendChild(b)});
  const bs=[...dots.querySelectorAll('button')];
- const go=i=>{figs[cur].classList.remove('on');cur=i;figs[cur].classList.add('on');bs.forEach((b,j)=>b.classList.toggle('on',j===cur));if(cap)cap.innerHTML=figs[cur].dataset.cap};
+ const rot=$('#rot'),hd=$('#hc-d'),hi=$('#hc-i'),hb=$('#hc-bar'),card=$('#hcard');let first=true;
+ const go=i=>{figs[cur].classList.remove('on');cur=i;figs[cur].classList.add('on');bs.forEach((b,j)=>b.classList.toggle('on',j===cur));
+  const fd=figs[cur].dataset;
+  if(card&&!first){card.classList.remove('swap');void card.offsetWidth;card.classList.add('swap')}
+  if(cap)cap.innerHTML=fd.cap;if(hd)hd.textContent=fd.d||'';if(hi)hi.textContent='0'+(cur+1);
+  if(hb){hb.style.animation='none';void hb.offsetWidth;hb.style.animation=still?'none':''}
+  if(rot&&!first){const o=rot.querySelector('i');const n=document.createElement('i');n.textContent=fd.w;n.className='nw';rot.appendChild(n);o.classList.add('out');setTimeout(()=>o.remove(),700)}
+  first=false};
  const start=()=>{clearInterval(tm2);if(!still)tm2=setInterval(()=>{if(!document.hidden)go((cur+1)%figs.length)},5500)};
  go(0);start();}
 
