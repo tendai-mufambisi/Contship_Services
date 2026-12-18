@@ -32,6 +32,16 @@ const gal=$('#gal');if(gal)gal.innerHTML=GALLERY.map(([f,c])=>`<figure class="rv
 const tm=$('#team');if(tm)tm.innerHTML=TEAM.map(([ic,n,r,d])=>`<article class="tm rv up"><div class="av">${IC[ic]}</div><div class="bd"><span>${r}</span><b>${n}</b><p>${d}</p></div></article>`).join('');
 const qa=$('#qa');if(qa){const n=+qa.dataset.n||FAQ.length;qa.innerHTML=FAQ.slice(0,n).map(([q,a],i)=>`<details class="rv up"${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
 
+// loader
+const LD=$('#ld');let ldStart=performance.now();
+window.__ldReady=Promise.resolve();
+if(LD){const quick=LD.classList.contains('quick');const ty=$('#ld-type');const txt='Spotless spaces. Trusted hands.';
+ if(ty&&!quick){let k=0;const t=setInterval(()=>{ty.textContent=txt.slice(0,++k);if(k>=txt.length)clearInterval(t)},38)}
+ const minT=still?200:(quick?550:2300);
+ const finish=()=>{const wait=Math.max(0,minT-(performance.now()-ldStart));setTimeout(()=>{LD.classList.add('done');document.documentElement.classList.add('ld-off');setTimeout(()=>LD.classList.add('gone'),1000)},wait)};
+ const loaded=new Promise(r=>{if(document.readyState==='complete')r();else addEventListener('load',r,{once:true});setTimeout(r,4000)});
+ Promise.all([loaded,window.__mediaReady||Promise.resolve()]).then(finish);}
+
 // fit hero + strip in first screen
 const tbar=$('.topbar');const setTb=()=>{if(tbar)document.documentElement.style.setProperty('--tb',tbar.offsetHeight+'px')};setTb();addEventListener('resize',setTb);
 

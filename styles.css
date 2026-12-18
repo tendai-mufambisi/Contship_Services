@@ -379,3 +379,47 @@ footer p{margin-top:14px;max-width:320px}
 .team-cta span{color:#b9c8d8;font-size:.88rem}
 .credit,.credit p{max-width:none!important;margin-left:auto;margin-right:auto;text-align:center;width:100%}
 .fbot{margin-top:22px}
+/* ===== loader ===== */
+.ld{position:fixed;inset:0;z-index:999;display:grid;place-items:center;pointer-events:all;animation:ldfail .01s 7s forwards}
+.ld-half{position:absolute;left:0;right:0;height:50.5%;background:#071a31;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.ld-t{top:0}.ld-b{bottom:0}
+.ld-sweep{position:absolute;inset:0;overflow:hidden;transition:opacity .4s}
+.ld-sweep::before{content:"";position:absolute;top:-20%;bottom:-20%;left:62%;width:34%;background:linear-gradient(180deg,#0b2545,#0e3460);transform:skewX(-24deg)}
+.ld-sweep::after{content:"";position:absolute;top:-20%;bottom:-20%;left:60%;width:2.2%;background:#22d3c5;transform:skewX(-24deg);box-shadow:0 0 40px rgba(34,211,197,.6)}
+.ld-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;transition:opacity .35s,transform .5s}
+.ld-logo{width:74px;height:74px;margin-bottom:18px;filter:drop-shadow(0 10px 30px rgba(34,211,197,.35))}
+.ld-name{display:flex;gap:.06em;font:800 clamp(1.9rem,5vw,2.8rem) Montserrat,sans-serif;letter-spacing:.16em}
+.ld-name span{display:inline-block}
+.ld-sub{font:600 .68rem Montserrat,sans-serif;letter-spacing:.42em;color:#7f97b2;margin-top:6px}
+.ld-tag{margin-top:22px;font:600 .78rem Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#22d3c5;min-height:1.2em;display:flex;align-items:center}
+.ld-tag i{display:inline-block;width:2px;height:1.05em;background:#22d3c5;margin-left:4px}
+.ld-bar{width:180px;height:2px;background:rgba(255,255,255,.12);margin-top:18px;overflow:hidden;border-radius:2px}
+.ld-bar i{display:block;height:100%;width:0;background:#22d3c5}
+@media(prefers-reduced-motion:no-preference){
+ .ld-sweep::before,.ld-sweep::after{animation:ldsweep 1.1s cubic-bezier(.2,.8,.2,1) both}
+ .ld-sweep::after{animation-delay:.12s}
+ .ld-logo{animation:ldpop .7s cubic-bezier(.2,1.4,.4,1) .15s both}
+ .ld-name span{animation:ldup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i)*.06s)}
+ .ld-sub{animation:ldfade .6s .95s both}
+ .ld-tag i{animation:ldblink .8s steps(1) infinite}
+ .ld-bar i{animation:ldbar 2.1s cubic-bezier(.6,0,.3,1) .2s forwards}
+}
+.ld.quick .ld-sweep,.ld.quick .ld-tag,.ld.quick .ld-bar,.ld.quick .ld-sub{display:none}
+.ld.quick .ld-name span,.ld.quick .ld-logo{animation-duration:.35s;animation-delay:0s}
+.ld.done .ld-in{opacity:0;transform:translateY(-14px) scale(.98)}
+.ld.done .ld-sweep{opacity:0}
+.ld.done .ld-t{transform:translateY(-101%)}.ld.done .ld-b{transform:translateY(101%)}
+.ld.gone{display:none}
+@keyframes ldsweep{from{transform:translateX(120%) skewX(-24deg)}to{transform:skewX(-24deg)}}
+@keyframes ldpop{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes ldup{from{opacity:0;transform:translateY(70%)}to{opacity:1;transform:none}}
+@keyframes ldfade{from{opacity:0}to{opacity:1}}
+@keyframes ldblink{50%{opacity:0}}
+@keyframes ldbar{to{width:100%}}
+@keyframes ldfail{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* slim top strip on phones: one number + email on one line */
+@media(max-width:760px){.topbar{font-size:.72rem}.topbar .wrap{padding-block:7px;flex-wrap:nowrap}.topbar .wrap>div{flex-wrap:nowrap!important;gap:14px!important;width:100%;justify-content:space-between}.topbar .wrap>div>span:nth-child(2){display:none}.topbar svg{width:11px;height:11px}}
+.ld-sweep::before{left:74%;width:40%}.ld-sweep::after{left:72.5%;width:1.1%}
+@media(max-width:760px){.ld-sweep::before{left:88%;width:60%}.ld-sweep::after{left:86%;width:1.6%}}
+.btn.shine{white-space:nowrap}
+@media(max-width:760px){.btn.shine{padding:14px 22px;font-size:.82rem;letter-spacing:.06em;width:auto}.btn.shine svg{width:17px;height:17px}}
